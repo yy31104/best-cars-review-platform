@@ -1,10 +1,10 @@
 # Deployment Notes
 
-This project includes local, Docker, Kubernetes, and IBM Code Engine-oriented deployment artifacts. It does not currently claim a public production web app URL.
+Run the integrated app locally with Django and a separate Express/MongoDB service. The Docker, Kubernetes and IBM Code Engine sections describe configurations for individual components.
 
 ## Local Development
 
-Recommended local shape:
+Run the following steps from a fresh checkout. Start the database and API in a separate terminal as described [below](#docker-compose-for-expressmongo).
 
 1. Build the React frontend.
 2. Start the Express/MongoDB service.
@@ -71,7 +71,7 @@ The Express app connects to MongoDB at:
 mongodb://mongo_db:27017/
 ```
 
-The service seeds dealership and review documents from bundled JSON files when it starts.
+**Use a disposable database.** On startup the [Express service](../server/database/app.js) clears the two sample collections, then reloads 50 dealers and 50 reviews. Restarting it replaces newly submitted reviews.
 
 ## Django Dockerfile
 

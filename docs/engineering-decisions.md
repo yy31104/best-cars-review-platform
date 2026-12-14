@@ -38,7 +38,7 @@ SQLite stores Django-managed data: users, sessions, and car make/model reference
 
 Reasons:
 
-- SQLite is simple for local development and portfolio review.
+- SQLite keeps accounts and vehicle records in a local file.
 - Django auth/session tables work out of the box.
 - Car make/model reference data is relational and fits Django models well.
 - The database requires no external server for the Django app to boot locally.
@@ -110,17 +110,8 @@ Tradeoff:
 
 - The current Kubernetes manifest is intentionally minimal and should be extended before production use.
 
-## Production Improvements
+## Runtime scope
 
-For a production version, the next engineering steps would be:
+The local stack uses SQLite for accounts and a disposable MongoDB dataset for reviews. The Express startup routine replaces the two demo collections. Persistent hosting would require a separate seed step and a backup policy for reviews. The Kubernetes manifest covers Django. Express, MongoDB and the sentiment service each need their own reachable address.
 
-- Move Django data from SQLite to PostgreSQL.
-- Add managed MongoDB or a Kubernetes MongoDB deployment with persistent volumes and backups.
-- Configure Django `ALLOWED_HOSTS`, CSRF trusted origins, secure cookies, HTTPS, and secrets management.
-- Add environment-driven service URLs to the Kubernetes manifest with ConfigMaps and Secrets.
-- Add full Kubernetes manifests for Django, Express, MongoDB, and the sentiment analyzer.
-- Add pagination and sorting for dealers and reviews.
-- Add integration tests for auth, dealer browsing, review submission, and sentiment fallback.
-- Add image publishing and deployment stages to GitHub Actions.
-- Add observability: structured logs, health checks, metrics, and error tracking.
-- Replace local screenshot evidence with repeatable demo capture steps or visual regression tests.
+See [deployment notes](deployment.md) for the service settings and [the CI workflow](../.github/workflows/main.yml) for the build checks.
